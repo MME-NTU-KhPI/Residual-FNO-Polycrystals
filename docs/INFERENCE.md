@@ -4,12 +4,16 @@ A model predicts A(x), the stress-localization tensor of every voxel of a period
 
 ## The weights
 
-The weights go into `checkpoints/` (or the folder in `RFNO_CHECKPOINTS`). They are deposited with the data at [DOI of the data and weights, added at the deposit]. A file is named `<material>-<architecture>-<loss>-s<seed>.pt`:
+The weights go into `checkpoints/` (or the folder in `RFNO_CHECKPOINTS`). They are deposited with the data at [DOI of the data and weights, added at the deposit], in the archive `weights.zip`. A file is named `<material>-<architecture>-<loss>[-<setting>]-s<seed>.pt`:
 
 | file | what it is |
 |---|---|
 | `copper-fno-4-step-labels-energy-fixed-s0.pt` | the final copper model (Table 4); the checkpoint of `configs/infer/copper.yaml` |
 | `zener-8-fno-4-step-labels-energy-fixed-s2.pt` | the final Zener-8 model (Table 4); the checkpoint of `configs/infer/zener-8.yaml` |
+
+The archive holds 56 weight files, those of the training runs whose results the paper gives. The table `weights.tsv` of the deposit names the settings of each run and its place in the paper. Four runs of the U-Net-like network on
+the volumes of MatViz3D have no weight file: the three runs of Table 8, row 4 (seeds 0, 1 and 2), and the adaptive run that gave the fixed weight of the energy term for copper. Their files were lost after the results were
+computed. [TRAINING.md](TRAINING.md) gives their configurations. The file `copper-unet-4-step-labels-energy-fixed-step-number-s0.pt` belongs to a network with one more input, which this code does not build.
 
 A file holds the weights of the best validation state, the architecture, the standardization statistics of the training volumes and the settings of the training run. A model is specific to its material: the statistics and the
 stiffness scale come from the training volumes. The trainer writes `outputs/runs/<name>/best.pt`; copy it to `checkpoints/<name>.pt` to use it here ([TRAINING.md](TRAINING.md)).

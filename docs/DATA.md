@@ -1,7 +1,20 @@
 # Data
 
 A volume is one HDF5 file `data/<data set>/<material>/sve_<seed>.hdf5` (the folder `data/`, or `RFNO_DATA`). The volumes and the weights of the paper are deposited at
-[DOI of the data and weights, added at the deposit]. Each data set can also be made again with the tools below.
+[DOI of the data and weights, added at the deposit]. Unpack the archives of the deposit in the root of this repository: their paths start with `data/` and `checkpoints/`. Each data set can also be made again with
+the tools below.
+
+| archive | folder |
+|---|---|
+| `microstructures-main.zip` | `data/matviz3d/` |
+| `microstructures-final-test.zip` | `data/matviz3d-final-test/` |
+| `microstructures-earlier-voronoi.zip` | `data/voronoi/` |
+| `microstructures-earlier-voronoi-second-test.zip` | `data/voronoi-second-test/` |
+| `microstructures-application.zip` | `data/application/` |
+| `microstructures-cellular-automaton.zip` | `data/automaton/`, `data/automaton-voronoi-pairs/` |
+| `microstructures-larger-grids.zip` | `data/grid-32-control/`, `data/grid-40/`, `data/grid-48/`, `data/grid-64/` |
+| `solutions-refined-grids.zip` | `data/refined-two-times/`, `data/refined-four-times/` |
+| `weights.zip` | `checkpoints/` ([INFERENCE.md](INFERENCE.md)) |
 
 ## Data sets
 
@@ -16,20 +29,22 @@ and the last 40 are the development test set. The seed of a training run sets it
 | `voronoi` | `data/voronoi/<material>/` | 1000 to 1199 | the earlier Voronoi volumes |
 | `voronoi-second-test` | `data/voronoi-second-test/<material>/` | 1280 to 1319 | the second test set of the earlier Voronoi volumes |
 
-The earlier Voronoi volumes (seeds 1000 to 1199, both materials) are already public at [https://doi.org/10.5281/zenodo.23890815](https://doi.org/10.5281/zenodo.23890815), in the folders `data/copper/` and
-`data/zener-8/`. Copy them to `data/voronoi/copper/` and `data/voronoi/zener-8/`.
-
 ## The other volumes of the paper
 
-| volumes | seeds | made with |
-|---|---|---|
-| new copper volumes of the application (Table 9) | 50400 to 50499 | MatViz3D, Voronoi, then `matviz3d_volume` |
-| cellular automaton of MatViz3D, copper (the text on Table 6) | 51000 to 51009 | MatViz3D, cellular automaton, then `matviz3d_volume` |
-| Voronoi volumes with the same nuclei and orientations, copper | 51000 to 51009 | MatViz3D, Voronoi, then `matviz3d_volume --seed-sites` |
-| control and larger copper grids (Table 6) | 0 to 39 (32 voxels), 100140 to 100179 (40), 100180 to 100219 (48), 100000 to 100039 (64) | `voronoi_volumes --n <voxels>` |
+| volumes | folder | seeds | made with |
+|---|---|---|---|
+| new copper volumes of the application (Table 9) | `data/application/copper/` | 50400 to 50499 | MatViz3D, Voronoi, then `matviz3d_volume` |
+| cellular automaton of MatViz3D, copper (the text on Table 6) | `data/automaton/copper/` | 51000 to 51009 | MatViz3D, cellular automaton, then `matviz3d_volume` |
+| Voronoi volumes with the same nuclei and orientations, copper | `data/automaton-voronoi-pairs/copper/` | 51000 to 51009 | MatViz3D, Voronoi, then `matviz3d_volume --seed-sites` |
+| control copper volumes with 32 voxels per edge (Table 6) | `data/grid-32-control/copper/` | 0 to 39 | `voronoi_volumes` |
+| copper volumes with 40, 48 and 64 voxels per edge (Table 6) | `data/grid-40/copper/`, `data/grid-48/copper/`, `data/grid-64/copper/` | 100140 to 100179, 100180 to 100219, 100000 to 100039 | `voronoi_volumes --n <voxels>` |
 
-The tools of [BENCHMARK.md](BENCHMARK.md) and [APPLICATION.md](APPLICATION.md) take a folder, for example `data/application/copper/`. `score --first SEED --count N` reads the folder of a data set, so put the files in
-`data/matviz3d/<material>/` (or `data/voronoi/<material>/`) and name that data set. The two sets of seeds 51000 to 51009 share their seeds: give each its own root with `RFNO_DATA`.
+The tools of [BENCHMARK.md](BENCHMARK.md) and [APPLICATION.md](APPLICATION.md) take a folder with `--volumes`. `score` does the same for a range of seeds:
+
+    CUDA_VISIBLE_DEVICES="" uv run score --checkpoint checkpoints/copper-fno-4-step-labels-energy-fixed-s0.pt --volumes data/grid-64/copper --first 100000 --count 40 --out outputs/grid-64.json
+
+The folders `data/refined-two-times/<material>/` (seeds 50160 to 50199) and `data/refined-four-times/<material>/` (seed 50160) hold no volumes. They hold the solutions on the refined grids of Table 1: `A` is the tensor averaged
+over each voxel, for the six load cases on the grid refined two times per axis, and for the first load case on the grid refined four times.
 
 ## The earlier Voronoi volumes
 
@@ -75,6 +90,8 @@ each grain the stiffness of the material and solves the six load cases as above 
 | `A` | (n, n, n, 6, 6) | float64 | the ground truth: `A[x, y, z, i, k]` is the stress component i per unit strain k, Pa |
 | `sigma_avg` | (6, 6) | float64 | volume mean of `A @ E` with E = 1e-4 I; column k is the mean stress of load k, Pa |
 | `iters` | (6,) | int64 | solver iterations of the six load cases |
+| `bunge_rad` | (G, 3) | float32 | only for MatViz3D: the Bunge angles of every grain, radians |
+| `seed_sites` | (G, 3) | int32 | only for MatViz3D, when the file of the seed sites was given: the seed voxel of every grain |
 
 The Mandel order is xx, yy, zz, xy, yz, xz, so the shear rows and columns carry the factor sqrt 2 and the 6 x 6 rotation of a grain is orthogonal. The attributes name the seed, the material, the constants and the solver tolerance.
 The code reads `voxels`, `C_grain` and `A` only.

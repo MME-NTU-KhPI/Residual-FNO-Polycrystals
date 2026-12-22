@@ -47,12 +47,12 @@ One file for each training run of Tables 3, 4 and 8. Its header names the table 
 | `<material>-unet-4-step-<loss>`, `copper-unet-{1-pass,2-step,8-step}-...`, `copper-unet-4-step-{no-residual,residual-size-only}-...` | the U-Net-like network on the earlier Voronoi volumes (rows 2, 3 and 5) |
 | `<material>-fno-1-pass-labels-only` | the one-pass Fourier neural operator (row 5) |
 
-Section 5.4 of the paper also names one run of the U-Net-like network with the number of the correction step as a further input. This run is in no table, and the repository does not hold its option.
+Section 5.4 of the paper also names one run of the U-Net-like network with the number of the correction step as a further input. This run is in no table, and the repository does not hold its option. Its weight file is in the deposit, but `load_arm` refuses it.
 
 ## The seeds of the training runs
 
 The file of a configuration holds the settings of one training run, with the seed 0 (the Zener-8 U-Net-like file has seed 1). Every other training run of the paper differs from the file in the last column and
-in `--set seed=N`. A training run that stalled (its best state at step 8,000 or earlier, with more than half of its steps clipped) is reported with the others; the next seed replaced it in the test of the residual input and on Zener-8.
+in `--set seed=N`. A training run that stalled (its best state at step 8,000 or earlier, with more than half of its steps clipped) is reported with the others, and a run of the next seed replaces it in the comparison.
 
 | configuration | seeds of the paper | what differs from the file |
 |---|---|---|
@@ -65,7 +65,7 @@ in `--set seed=N`. A training run that stalled (its best state at step 8,000 or 
 | copper and Zener-8, fno-4-step or unet-4-step, labels-energy-adaptive | 0 | nothing; 36,000 steps without a stop |
 | copper and Zener-8, fno-1-pass, labels-only | 0, 1, 2 | nothing |
 | copper, unet-4-step, labels-energy-fixed, earlier Voronoi | 0, 1, 2, 3 | seed 0 is the file, made in two phases (below). Seeds 1 and 2: `--set min_stop_step=36000`. Seed 3: `--set min_stop_step=36000 --set failed_min_stop_step=12000`. Seed 2 stalled |
-| copper, unet-4-step, labels-only | 0 | nothing |
+| copper, unet-4-step, labels-only | 0, 1, 2, 3 | seed 0 is the file. Seeds 1, 2 and 3: `--set min_stop_step=36000 --set failed_min_stop_step=12000`. Seed 2 stalled |
 | copper, unet-4-step, energy-only | 0, 1 | seed 0 stalled. Seed 1: `--set seed=1 --set peak=2.5e-4` |
 | copper, unet-4-step, labels-energy-adaptive | 0 | two phases, like seed 0 of labels-energy-fixed |
 | copper, unet-1-pass, labels-energy-fixed | 0 | nothing |
@@ -73,7 +73,7 @@ in `--set seed=N`. A training run that stalled (its best state at step 8,000 or 
 | copper, unet-2-step and unet-8-step, labels-energy-fixed | 0 | nothing |
 | copper, unet-4-step-no-residual, energy-only | 0 | nothing |
 | copper, unet-4-step-no-residual and unet-4-step-residual-size-only, labels-energy-fixed | 0 to 4 | nothing; the stall stop ended seeds 0, 1 and 2 of the first, and 0 and 2 of the second |
-| Zener-8, unet-4-step, labels-energy-fixed | 0, 1 | the file is seed 1, continued with a raised limit (below). Seed 0 stalled: `--set seed=0 --set failed_min_stop_step=null` |
+| Zener-8, unet-4-step, labels-energy-fixed | 0, 1, 2, 3 | the file is seed 1, continued with a raised limit (below). Seeds 2 and 3: `--set steps=300000`. Seed 0 stalled: `--set failed_min_stop_step=null` |
 | Zener-8, unet-4-step, labels-only and labels-energy-adaptive | 0 | nothing |
 
 ## The losses and the fixed weight

@@ -54,6 +54,12 @@ def test_the_score_command_writes_the_file_and_never_overwrites_it(tmp_path, tin
     with pytest.raises(SystemExit):
         kstep_score.main(["--checkpoint", str(trained), "--data-set", "tiny", "--out", str(out)])
     assert kstep_score.main(["--checkpoint", str(trained), "--data-set", "tiny", "--first", "13", "--count", "1", "--K", "1", "--out", str(tmp_path / "range.json")]) == 0
+    folder = ["--volumes", str(tiny), "--K", "1", "--out", str(tmp_path / "folder.json")]
+    assert kstep_score.main(["--checkpoint", str(trained), "--first", "13", "--count", "1", *folder]) == 0
+    a, b = (json.loads((tmp_path / f).read_text()) for f in ("range.json", "folder.json"))
+    assert a["sets"] == b["sets"] and a["data_set"] == "tiny" and b["data_set"] is None and b["volumes"] == str(tiny)
+    with pytest.raises(SystemExit):
+        kstep_score.main(["--checkpoint", str(trained), *folder])  # a folder needs --first and --count
 
 
 def test_the_truncated_solver_approaches_the_ground_truth(tmp_path, tiny):

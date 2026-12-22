@@ -5,7 +5,8 @@
 The model is rebuilt from the checkpoint, cast to float64 and run on the exact float64 stiffness of each volume, so the element residual and the stress layer are in float64 too. For every set
 and K the file holds the pooled error sqrt(sum |A_K - A_true|^2 / sum |A_true|^2) over the volumes, the error of each volume, and the relative force residual |b - K w_K| / |b| of each volume
 and load case. A one-pass model is read at K = 1 only. "train", "val" and "test" are the seed lists of the data set (`src/data/datasets.py`). `--first SEED --count N` scores the seeds SEED to
-SEED + N - 1 as one more set, named `seeds-<SEED>-<N>`; without `--sets` that range alone is scored. The result file must not exist. The exit code is 1 when a value in it is not finite.
+SEED + N - 1 as one more set, named `seeds-<SEED>-<N>`; without `--sets` that range alone is scored.
+`--volumes DIR` reads that range from a folder of volume files in place of a data set. The result file must not exist. The exit code is 1 when a value in it is not finite.
 """
 import argparse
 import json
@@ -68,11 +69,14 @@ def main(argv=None):
     ap.add_argument("--sets", nargs="+", default=None, choices=["train", "val", "test"], help="the seed lists to score (default: val and test, or none when --first is given)")
     ap.add_argument("--first", type=int, default=None, help="the first seed of another range of seeds; goes with --count")
     ap.add_argument("--count", type=int, default=None, help="the number of seeds of that range")
+    ap.add_argument("--volumes", type=Path, default=None, help="a folder of files sve_<seed>.hdf5 in place of a data set; needs --first and --count")
     ap.add_argument("--K", nargs="+", type=int, default=[1, 2, 4, 8], help="the numbers of steps to score (a one-pass model is scored at 1 only)")
     ap.add_argument("--out", required=True, help="the result file (JSON)")
     a = ap.parse_args(argv)
     if (a.first is None) != (a.count is None):
         ap.error("--first and --count go together")
+    if a.volumes is not None and (a.first is None or a.sets is not None):
+        ap.error("--volumes needs --first and --count, and takes no --sets")
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"{out} exists: a result file is never overwritten")
@@ -82,10 +86,11 @@ def main(argv=None):
     if a.first is not None:
         wanted[f"seeds-{a.first}-{a.count}"] = list(range(a.first, a.first + a.count))
     arm, ck = load_arm(a.checkpoint)
-    root = datasets.folder(a.data_set, a.material)
+    root = a.volumes or datasets.folder(a.data_set, a.material)
     Ks = [1] if getattr(arm, "train_K", 1) == 1 else a.K
     t0 = time.time()
-    doc = dict(checkpoint=str(a.checkpoint), data_set=a.data_set, material=a.material, architecture=ck["arm"], seed=ck.get("seed"), best_step=ck.get("best_step"), Ks=Ks, dtype="float64", sets={})
+    doc = dict(checkpoint=str(a.checkpoint), data_set=None if a.volumes else a.data_set, volumes=str(root), material=a.material, architecture=ck["arm"], seed=ck.get("seed"), best_step=ck.get("best_step"), Ks=Ks,
+               dtype="float64", sets={})
     for name, seeds in wanted.items():
         doc["sets"][name] = dict(seeds=[seeds[0], seeds[-1]], result=score(arm, seeds, Ks, root))
         print(name, {k: round(v["pooled"], 6) for k, v in doc["sets"][name]["result"].items()}, flush=True)
