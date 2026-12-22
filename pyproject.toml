@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "residual-fno-polycrystals"
+version = "1.0.0"
+description = "An iterative neural network driven by the finite-element force residual for the stress-localization tensor of polycrystals"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = { text = "MIT" }
+authors = [
+    { name = "Danylo Krasii" },
+    { name = "Valeriia Hritskova" },
+    { name = "Oleh Semenenko" },
+    { name = "Mariia Shapovalova" },
+    { name = "Oleksii Vodka" },
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "h5py>=3.8",
+    "pyyaml>=6.0.3",
+]
+
+[project.scripts]
+train = "src.train:main"
+infer = "src.infer:main"
+score = "src.evaluation.kstep_score:main"
+references = "src.evaluation.references:main"
+lambda_f = "src.training.lambda_f:main"
+voronoi_volumes = "tools.data_generation.voronoi_volumes:main"
+matviz3d_volume = "tools.data_generation.matviz3d_volume:main"
+solver_states = "tools.data_generation.solver_states:main"
+timing = "tools.benchmark.timing:main"
+yield_points = "tools.application.yield_points:main"
+
+[project.optional-dependencies]
+# uv installs torch 2.3.1+cu118 from the index below; with pip, install torch first.
+# The runs of the paper used torch 2.3.1+cu118 on an NVIDIA RTX A5000.
+train = ["torch>=2.3"]
+dev = ["ruff>=0.5", "pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+# The versions of the runs of the paper (docs/INSTALLATION.md); uv.lock pins the rest.
+constraint-dependencies = ["torch==2.3.1", "numpy==1.26.4", "scipy==1.13.1"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu118" }
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "tools*"]
+namespaces = false
+
+[tool.ruff]
+line-length = 110
+src = [".", "src", "tools"]
+
+[tool.ruff.lint]
+# Errors and unused names; the line length (E501) and the name rule E741 are left out.
+select = ["E", "F", "W"]
+ignore = ["E501", "E741"]

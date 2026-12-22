@@ -1,0 +1,11 @@
+# The final Zener-8 model: Table 3 and Table 4. fno-4-step, ground truth and energy at a fixed weight, MatViz3D volumes.
+# lambda_f: the mean adaptive weight of zener-8-fno-4-step-labels-energy-adaptive (docs/TRAINING.md, "The fixed weight").
+architecture: fno-4-step
+loss: labels-energy-fixed
+material: zener-8
+seed: 0
+steps: 10000000
+patience: 6000
+min_stop_step: 36000
+failed_min_stop_step: 12000
+lambda_f: 2.629131928246829

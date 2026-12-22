@@ -1,0 +1,8 @@
+# Table 8, row 3: the alternative with the energy only (no ground truth is read), U-Net-like network, earlier Voronoi volumes.
+architecture: unet-4-step
+loss: energy-only
+data_set: voronoi
+seed: 0
+steps: 96000
+patience: 6000
+min_stop_step: 12000

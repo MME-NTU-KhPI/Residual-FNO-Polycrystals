@@ -1,0 +1,8 @@
+# A variant of Table 8, row 2: one correction step with the energy loss only, earlier Voronoi volumes.
+architecture: unet-1-pass
+loss: energy-only
+data_set: voronoi
+seed: 0
+steps: 96000
+patience: 6000
+min_stop_step: 12000

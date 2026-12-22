@@ -1,0 +1,7 @@
+# Prediction of A(x) with the final Zener-8 model of the paper (Table 4): fno-4-step, training run of seed 2, on the CPU in float64 at K = 4 correction steps.
+# The weights are the file checkpoints/zener-8-fno-4-step-labels-energy-fixed-s2.pt (docs/INFERENCE.md); K and dtype have no default.
+# Run: uv run infer --config configs/infer/zener-8.yaml --input data/matviz3d/zener-8/sve_50160.hdf5 --output outputs/predictions
+checkpoint: "{CHECKPOINTS}/zener-8-fno-4-step-labels-energy-fixed-s2.pt"
+K: 4
+dtype: float64
+device: cpu

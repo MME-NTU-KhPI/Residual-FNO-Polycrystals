@@ -1,0 +1,8 @@
+# Zener-8 counterpart of Table 8, row 3: adaptive weight, 36,000 steps, U-Net-like network, earlier Voronoi volumes.
+# It also gives lambda_f of Zener-8 on these volumes (docs/TRAINING.md, "The fixed weight").
+architecture: unet-4-step
+loss: labels-energy-adaptive
+data_set: voronoi
+material: zener-8
+seed: 0
+steps: 36000

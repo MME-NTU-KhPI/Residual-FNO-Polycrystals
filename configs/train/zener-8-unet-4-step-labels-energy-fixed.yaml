@@ -1,0 +1,12 @@
+# Zener-8 counterpart of Table 8, row 3: the U-Net-like network, ground truth and energy at a fixed weight, earlier Voronoi volumes.
+# lambda_f: the mean adaptive weight of zener-8-unet-4-step-labels-energy-adaptive (docs/TRAINING.md, "The fixed weight").
+architecture: unet-4-step
+loss: labels-energy-fixed
+data_set: voronoi
+material: zener-8
+seed: 1
+steps: 96000
+patience: 6000
+min_stop_step: 36000
+failed_min_stop_step: 12000
+lambda_f: 2.7489415474331476

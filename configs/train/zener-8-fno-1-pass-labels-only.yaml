@@ -1,0 +1,12 @@
+# Table 8, row 5 for Zener-8: the one-pass Fourier neural operator, earlier Voronoi volumes.
+# Stop rule as in docs/TRAINING.md; the peak rate is 1e-3.
+architecture: fno-1-pass
+loss: labels-only
+data_set: voronoi
+material: zener-8
+seed: 0
+steps: 300000
+patience: 6000
+min_stop_step: 36000
+failed_min_stop_step: 12000
+peak: 1.0e-3

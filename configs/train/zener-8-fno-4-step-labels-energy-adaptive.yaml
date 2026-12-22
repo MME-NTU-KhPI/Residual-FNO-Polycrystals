@@ -1,0 +1,7 @@
+# First stage of the final Zener-8 model (Table 3): fno-4-step, adaptive weight, 36,000 steps, MatViz3D volumes.
+# lambda_f of the final Zener-8 model is the mean of its weight before the best state (docs/TRAINING.md, "The fixed weight").
+architecture: fno-4-step
+loss: labels-energy-adaptive
+material: zener-8
+seed: 0
+steps: 36000

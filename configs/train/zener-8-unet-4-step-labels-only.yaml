@@ -1,0 +1,9 @@
+# Zener-8 counterpart of Table 8, row 3: ground truth only, U-Net-like network, earlier Voronoi volumes.
+architecture: unet-4-step
+loss: labels-only
+data_set: voronoi
+material: zener-8
+seed: 0
+steps: 96000
+patience: 6000
+min_stop_step: 36000

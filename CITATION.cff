@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Residual-FNO-Polycrystals: an iterative neural network driven by the finite-element force residual for the stress-localization tensor of polycrystals"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/MME-NTU-KhPI/Residual-FNO-Polycrystals"
+authors:
+  - family-names: Krasii
+    given-names: Danylo
+    orcid: "https://orcid.org/0000-0003-1599-2295"
+    affiliation: 'National Technical University "Kharkiv Polytechnic Institute"'
+  - family-names: Hritskova
+    given-names: Valeriia
+    orcid: "https://orcid.org/0009-0002-6825-726X"
+    affiliation: 'National Technical University "Kharkiv Polytechnic Institute"'
+  - family-names: Semenenko
+    given-names: Oleh
+    orcid: "https://orcid.org/0009-0003-7275-2412"
+    affiliation: 'National Technical University "Kharkiv Polytechnic Institute"'
+  - family-names: Shapovalova
+    given-names: Mariia
+    orcid: "https://orcid.org/0000-0002-4771-7485"
+    affiliation: 'National Technical University "Kharkiv Polytechnic Institute"'
+  - family-names: Vodka
+    given-names: Oleksii
+    orcid: "https://orcid.org/0000-0002-4462-9869"
+    affiliation: 'National Technical University "Kharkiv Polytechnic Institute"'

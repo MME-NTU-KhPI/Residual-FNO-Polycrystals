@@ -1,0 +1,10 @@
+# Table 8, row 1: the final copper model with the residual channels zero and the correction scaled by the size of the residual.
+# lambda_f: the mean adaptive weight of copper-unet-4-step-labels-energy-adaptive-matviz3d (docs/TRAINING.md, "The fixed weight").
+architecture: fno-4-step-residual-size-only
+loss: labels-energy-fixed
+seed: 0
+steps: 10000000
+patience: 6000
+min_stop_step: 36000
+failed_min_stop_step: 12000
+lambda_f: 3.0900434640264676

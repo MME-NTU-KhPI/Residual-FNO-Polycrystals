@@ -1,0 +1,21 @@
+# Data, weights and run outputs (docs/DATA.md, docs/INFERENCE.md)
+/data/
+/checkpoints/
+/outputs/
+*.hdf5
+*.npz
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

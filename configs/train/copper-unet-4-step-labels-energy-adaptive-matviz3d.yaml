@@ -1,0 +1,6 @@
+# First stage of the final copper model (Table 3): U-Net-like network, adaptive weight, 36,000 steps, MatViz3D volumes.
+# lambda_f of the final copper model is the mean of its weight before the best state (docs/TRAINING.md, "The fixed weight").
+architecture: unet-4-step
+loss: labels-energy-adaptive
+seed: 0
+steps: 36000

@@ -1,0 +1,7 @@
+# Prediction of A(x) with the final copper model of the paper (Table 4): fno-4-step, training run of seed 0, on the CPU in float64 at K = 4 correction steps.
+# The weights are the file checkpoints/copper-fno-4-step-labels-energy-fixed-s0.pt (docs/INFERENCE.md); K and dtype have no default.
+# Run: uv run infer --config configs/infer/copper.yaml --input data/matviz3d/copper/sve_50160.hdf5 --output outputs/predictions
+checkpoint: "{CHECKPOINTS}/copper-fno-4-step-labels-energy-fixed-s0.pt"
+K: 4
+dtype: float64
+device: cpu
