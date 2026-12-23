@@ -4,7 +4,7 @@ A model predicts A(x), the stress-localization tensor of every voxel of a period
 
 ## The weights
 
-The weights go into `checkpoints/` (or the folder in `RFNO_CHECKPOINTS`). They are deposited with the data at [DOI of the data and weights, added at the deposit], in the archive `weights.zip`. A file is named `<material>-<architecture>-<loss>[-<setting>]-s<seed>.pt`:
+The weights go into `checkpoints/` (or the folder in `RFNO_CHECKPOINTS`). They are deposited with the data at [10.5281/zenodo.25564749](https://doi.org/10.5281/zenodo.25564749), in the archive `weights.zip`. A file is named `<material>-<architecture>-<loss>[-<setting>]-s<seed>.pt`:
 
 | file | what it is |
 |---|---|

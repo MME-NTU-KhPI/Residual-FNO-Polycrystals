@@ -1,7 +1,7 @@
 # Data
 
 A volume is one HDF5 file `data/<data set>/<material>/sve_<seed>.hdf5` (the folder `data/`, or `RFNO_DATA`). The volumes and the weights of the paper are deposited at
-[DOI of the data and weights, added at the deposit]. Unpack the archives of the deposit in the root of this repository: their paths start with `data/` and `checkpoints/`. Each data set can also be made again with
+[10.5281/zenodo.25564749](https://doi.org/10.5281/zenodo.25564749). Unpack the archives of the deposit in the root of this repository: their paths start with `data/` and `checkpoints/`. Each data set can also be made again with
 the tools below.
 
 | archive | folder |

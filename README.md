@@ -8,7 +8,7 @@ element turns the displacement into A(x). The stress under any macroscopic strai
 so a network trained with four correction steps can run more steps at use.
 
 The repository holds the networks, the training, the prediction, the scoring, the element and the FFT-based solver, the tools that make the volumes, and the scripts of the time measurement (Section 5.3) and of the yield points (Section 5.5).
-The data and the weights of the paper are deposited at [DOI of the data and weights, added at the deposit].
+The data and the weights of the paper are deposited at [10.5281/zenodo.25564749](https://doi.org/10.5281/zenodo.25564749).
 
 ## Quick start
 
@@ -71,7 +71,7 @@ The U-Net-like network of the comparison (`unet-*`, 1,460,658 weights) has the s
 
 ## How to cite
 
-Cite the paper: [citation, added at publication]. `CITATION.cff` names the repository and its authors. The data and the weights: [DOI of the data and weights, added at the deposit].
+Cite the paper: [citation, added at publication]. `CITATION.cff` names the repository and its authors. The data and the weights: [10.5281/zenodo.25564749](https://doi.org/10.5281/zenodo.25564749).
 
 ## Licence
 
