@@ -1,4 +1,4 @@
-# Table 8, row 7: the U-Net-like network on the MatViz3D volumes, started from later states of the model and of the solver.
+# Table 7, row 7: the U-Net-like network on the MatViz3D volumes, started from later states of the model and of the solver.
 # lambda_f: the mean adaptive weight of copper-unet-4-step-labels-energy-adaptive-matviz3d (docs/TRAINING.md, "The fixed weight"). The solver states come first (docs/TRAINING.md).
 architecture: unet-4-step
 loss: labels-energy-fixed

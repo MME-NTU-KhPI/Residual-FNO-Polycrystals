@@ -1,4 +1,4 @@
-"""Yield points of the final model and of the FFT-based solver on new volumes (Section 5.5 and Table 9 of the paper).
+"""Yield points of the final model and of the FFT-based solver on new volumes (Section 5.5 and Table 8 of the paper).
 
     uv run yield_points --volumes data/application/copper --first 50400 --count 100 \
         --checkpoint checkpoints/copper-fno-4-step-labels-energy-fixed-s0.pt --out outputs/yield_points
@@ -8,7 +8,7 @@ comes from the weight file (four correction steps in float64) or from files pred
 Sigma into the macroscopic strain E = <A>^-1 Sigma, the stress of each voxel is A E, and the resolved shear stress is taken on the 12 slip systems of the own grain of the voxel. The yield factor
 is eta = 1 / (largest resolved shear stress over the voxels), the critical voxel is the first voxel of the largest, and the yield point is the stress at that voxel times eta.
 
-The output folder gets yield_points.npz (eta, critical voxel and yield point of both methods) and table_9.json (the rows of Table 9). The rows of the kernel density model need the package
+The output folder gets yield_points.npz (eta, critical voxel and yield point of both methods) and table_8.json (the rows of Table 8). The rows of the kernel density model need the package
 MatViz3D-Yield (https://github.com/MME-NTU-KhPI/MatViz3D-Yield); without it the other rows are printed and the package is named as missing.
 """
 import argparse
@@ -145,7 +145,7 @@ def sums(P, R):
 
 
 def comparison_rows(eta_sol, eta_net, voxel_sol, voxel_net, point_sol, point_net, num, den):
-    """The rows of Table 9 that need no density model. The yield factors and voxels are (V, L), the points (V, L, 6), num and den the lists of `sums` of the volumes."""
+    """The rows of Table 8 that need no density model. The yield factors and voxels are (V, L), the points (V, L, 6), num and den the lists of `sums` of the volumes."""
     d = 100 * np.abs(eta_net / eta_sol - 1)
     signed = 100 * (eta_net / eta_sol - 1)
     scatter = 100 * np.median(np.std(eta_sol, axis=0, ddof=1) / np.mean(eta_sol, axis=0))
@@ -178,7 +178,7 @@ def query_states(rule):
 
 
 def density_rows(point_sol, point_net, rule):
-    """The rows of Table 9 of the kernel density model of MatViz3D-Yield: Q_h of each halving of the volumes (V, L, 6 are the yield points of both methods), or None when the package is missing."""
+    """The rows of Table 8 of the kernel density model of MatViz3D-Yield: Q_h of each halving of the volumes (V, L, 6 are the yield points of both methods), or None when the package is missing."""
     try:
         from mvyield.model.bundle import YieldPointSet
         from mvyield.model.registry import load_estimator
@@ -257,8 +257,8 @@ def parse(argv=None):
     ap.add_argument("--first", type=int, default=50400, help="seed of the first volume (default 50400)")
     ap.add_argument("--count", type=int, default=100, help="number of volumes (default 100)")
     ap.add_argument("--steps", type=int, default=4, help="correction steps of the model with --checkpoint (default 4)")
-    ap.add_argument("--directions", choices=("random", "pi-plane"), default="random", help="120 random directions (Table 9) or 120 directions at 3 degrees in the pi-plane; Q_h only for the random ones")
-    ap.add_argument("--rule", choices=("own", "neighbors"), default="own", help="slip systems of the own grain (Table 9) or also of the six face neighbors")
+    ap.add_argument("--directions", choices=("random", "pi-plane"), default="random", help="120 random directions (Table 8) or 120 directions at 3 degrees in the pi-plane; Q_h only for the random ones")
+    ap.add_argument("--rule", choices=("own", "neighbors"), default="own", help="slip systems of the own grain (Table 8) or also of the six face neighbors")
     return ap.parse_args(argv)
 
 
@@ -287,7 +287,7 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     np.savez(out / "yield_points.npz", seeds=np.array(seeds), directions=loads, **results)
     density = density_rows(results["point_sol"], results["point_net"], a.rule) if a.directions == "random" else None
-    (out / "table_9.json").write_text(json.dumps(dict(rule=a.rule, directions=a.directions, first=a.first, count=a.count, rows=rows, density=density), indent=1) + "\n")
+    (out / "table_8.json").write_text(json.dumps(dict(rule=a.rule, directions=a.directions, first=a.first, count=a.count, rows=rows, density=density), indent=1) + "\n")
     show(rows, density)
     return 0
 

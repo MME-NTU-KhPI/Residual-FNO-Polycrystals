@@ -1,4 +1,4 @@
-"""The batched solver in torch and the time measurement of Table 7, on synthetic volumes and a small random model, on the CPU."""
+"""The batched solver in torch and the time measurement of Table 6, on synthetic volumes and a small random model, on the CPU."""
 import json
 
 import h5py

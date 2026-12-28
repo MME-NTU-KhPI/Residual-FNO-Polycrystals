@@ -40,7 +40,7 @@ The keys `train`, `val` and `test` of `--sets` are the training volumes, the val
 | `unet-4-step-no-residual`, `fno-4-step-no-residual` | the residual channels are zero and the correction is scaled by constants of the training volumes | 4 |
 | `unet-4-step-residual-size-only`, `fno-4-step-residual-size-only` | the residual channels are zero and the correction is scaled by the size of the force residual | 4 |
 
-Table 8 of the paper compares these networks. The weights of a step are shared, so a network trained at K steps runs at any K.
+Table 7 of the paper compares these networks. The weights of a step are shared, so a network trained at K steps runs at any K.
 
 ## Other names
 

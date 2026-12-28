@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "residual-fno-polycrystals"
 version = "1.0.0"
-description = "An iterative neural network driven by the finite-element force residual for the stress-localization tensor of polycrystals"
+description = "Iterative neural operators driven by finite-element residuals for stress localization in anisotropic polycrystals"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 license = { text = "MIT" }

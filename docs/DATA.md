@@ -33,11 +33,11 @@ and the last 40 are the development test set. The seed of a training run sets it
 
 | volumes | folder | seeds | made with |
 |---|---|---|---|
-| new copper volumes of the application (Table 9) | `data/application/copper/` | 50400 to 50499 | MatViz3D, Voronoi, then `matviz3d_volume` |
-| cellular automaton of MatViz3D, copper (the text on Table 6) | `data/automaton/copper/` | 51000 to 51009 | MatViz3D, cellular automaton, then `matviz3d_volume` |
+| new copper volumes of the application (Table 8) | `data/application/copper/` | 50400 to 50499 | MatViz3D, Voronoi, then `matviz3d_volume` |
+| cellular automaton of MatViz3D, copper (the text on Table 5) | `data/automaton/copper/` | 51000 to 51009 | MatViz3D, cellular automaton, then `matviz3d_volume` |
 | Voronoi volumes with the same nuclei and orientations, copper | `data/automaton-voronoi-pairs/copper/` | 51000 to 51009 | MatViz3D, Voronoi, then `matviz3d_volume --seed-sites` |
-| control copper volumes with 32 voxels per edge (Table 6) | `data/grid-32-control/copper/` | 0 to 39 | `voronoi_volumes` |
-| copper volumes with 40, 48 and 64 voxels per edge (Table 6) | `data/grid-40/copper/`, `data/grid-48/copper/`, `data/grid-64/copper/` | 100140 to 100179, 100180 to 100219, 100000 to 100039 | `voronoi_volumes --n <voxels>` |
+| control copper volumes with 32 voxels per edge (Table 5) | `data/grid-32-control/copper/` | 0 to 39 | `voronoi_volumes` |
+| copper volumes with 40, 48 and 64 voxels per edge (Table 5) | `data/grid-40/copper/`, `data/grid-48/copper/`, `data/grid-64/copper/` | 100140 to 100179, 100180 to 100219, 100000 to 100039 | `voronoi_volumes --n <voxels>` |
 
 The tools of [BENCHMARK.md](BENCHMARK.md) and [APPLICATION.md](APPLICATION.md) take a folder with `--volumes`. `score` does the same for a range of seeds:
 
@@ -53,7 +53,7 @@ over each voxel, for the six load cases on the grid refined two times per axis, 
 
 The seed fixes the seed points and the orientations of the grains, so one seed gives the same grains for both materials. The command writes `data/voronoi/<material>/sve_<seed>.hdf5`, skips a seed whose file exists and solves the
 six load cases with the SOLID185 element of ANSYS in B-bar form, by conjugate gradients with a Fourier preconditioner (`src/solvers/fem/fft_solver.py`), to a relative residual of 1e-10. One volume takes about 5 s on one core.
-`--n` and `--ngrain` set another grid. The larger grids of Table 6 use `--n 40`, `--n 48` and `--n 64` with n^3 // 20 grains, and `--out` for a folder of their own.
+`--n` and `--ngrain` set another grid. The larger grids of Table 5 use `--n 40`, `--n 48` and `--n 64` with n^3 // 20 grains, and `--out` for a folder of their own.
 
 ## Volumes of MatViz3D
 
@@ -98,7 +98,7 @@ The code reads `voxels`, `C_grain` and `A` only.
 
 ## Solver states
 
-The start states of Table 8 (row 7) need the iterates of the solver on the training volumes:
+The start states of Table 7 (row 7) need the iterates of the solver on the training volumes:
 
     uv run solver_states --data-set matviz3d --material copper --procs 4
 

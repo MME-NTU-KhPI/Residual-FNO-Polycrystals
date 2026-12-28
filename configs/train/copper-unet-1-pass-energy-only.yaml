@@ -1,4 +1,4 @@
-# A variant of Table 8, row 2: one correction step with the energy loss only, earlier Voronoi volumes.
+# A variant of Table 7, row 2: one correction step with the energy loss only, earlier Voronoi volumes.
 architecture: unet-1-pass
 loss: energy-only
 data_set: voronoi

@@ -1,4 +1,4 @@
-# A variant of Table 8, row 1 on the U-Net-like network: residual channels zero and constant scales, energy loss only, earlier Voronoi volumes.
+# A variant of Table 7, row 1 on the U-Net-like network: residual channels zero and constant scales, energy loss only, earlier Voronoi volumes.
 architecture: unet-4-step-no-residual
 loss: energy-only
 data_set: voronoi

@@ -1,4 +1,4 @@
-# The final copper model: Table 3, Table 4 and the choice of Table 8 (rows 1, 4, 6 and 8). fno-4-step, ground truth and energy at a fixed weight, MatViz3D volumes.
+# The final copper model: Table 3, Table 4 and the choice of Table 7 (rows 1, 4, 6 and 8). fno-4-step, ground truth and energy at a fixed weight, MatViz3D volumes.
 # lambda_f: the mean adaptive weight of copper-unet-4-step-labels-energy-adaptive-matviz3d (docs/TRAINING.md, "The fixed weight").
 architecture: fno-4-step
 loss: labels-energy-fixed

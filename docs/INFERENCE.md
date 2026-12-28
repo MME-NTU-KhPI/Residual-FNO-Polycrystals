@@ -12,7 +12,7 @@ The weights go into `checkpoints/` (or the folder in `RFNO_CHECKPOINTS`). They a
 | `zener-8-fno-4-step-labels-energy-fixed-s2.pt` | the final Zener-8 model (Table 4); the checkpoint of `configs/infer/zener-8.yaml` |
 
 The archive holds 56 weight files, those of the training runs whose results the paper gives. The table `weights.tsv` of the deposit names the settings of each run and its place in the paper. Four runs of the U-Net-like network on
-the volumes of MatViz3D have no weight file: the three runs of Table 8, row 4 (seeds 0, 1 and 2), and the adaptive run that gave the fixed weight of the energy term for copper. Their files were lost after the results were
+the volumes of MatViz3D have no weight file: the three runs of Table 7, row 4 (seeds 0, 1 and 2), and the adaptive run that gave the fixed weight of the energy term for copper. Their files were lost after the results were
 computed. [TRAINING.md](TRAINING.md) gives their configurations. The file `copper-unet-4-step-labels-energy-fixed-step-number-s0.pt` belongs to a network with one more input, which this code does not build.
 
 A file holds the weights of the best validation state, the architecture, the standardization statistics of the training volumes and the settings of the training run. A model is specific to its material: the statistics and the
@@ -54,7 +54,7 @@ checkpoint, cast to float64 and run on the exact stiffness of each volume on the
 load case. `--sets` takes `train`, `val` and `test` of the data set that `--data-set` names ([DATA.md](DATA.md)); `--first SEED --count N` scores another range of seeds, and `--material zener-8` selects the other material.
 The command never overwrites a result file. It exits with code 1 when a value in the file is not finite.
 
-The paper reports, at K = 4, a pooled error of 0.09129 % for the final copper model and 0.8960 % for the final Zener-8 model on the final test set (Table 4), and 0.09230 % for the copper model on the development test set (Table 7).
+The paper reports, at K = 4, a pooled error of 0.09129 % for the final copper model and 0.8960 % for the final Zener-8 model on the final test set (Table 4), and 0.09230 % for the copper model on the development test set (Table 6).
 
 ## References
 

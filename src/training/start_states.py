@@ -1,4 +1,4 @@
-"""The start states of the training (Table 8, row 7): the training on the states of the iteration.
+"""The start states of the training (Table 7, row 7): the training on the states of the iteration.
 
 With `start_states: true`, from the training step `FROM_STEP` + 1 on, each volume of a batch starts its K learned steps, with the gradient, from the uniform strain (probability 1/2), from the
 network's own state after j learned steps (1/4; one j for each batch, uniform on 1 to 12; no gradient) or from the iterate of the finite-element solver after n iterations (1/4; one n for each

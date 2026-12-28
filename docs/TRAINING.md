@@ -30,16 +30,16 @@ Copy `best.pt` to `checkpoints/<name>.pt` to use the model ([INFERENCE.md](INFER
 | `lambda_f` | the weight of the energy term, for `labels-energy-fixed` and for no other loss |
 | `batch`, `peak`, `weight_decay`, `dropout`, `final_weight` | the batch (8), the peak learning rate (1.25e-4), the weight decay of AdamW (0), the dropout (0) and the weight of the last correction step (0: equal weights) |
 | `fno_width`, `fno_modes` | the channels and the modes of the Fourier networks (32 and 8) |
-| `start_states` | start the training from later states of the model and of the solver (Table 8, row 7; false) |
+| `start_states` | start the training from later states of the model and of the solver (Table 7, row 7; false) |
 | `resume` | continue the run from the `state.pt` of its folder (false) |
 
 ## The configurations
 
-One file for each training run of Tables 3, 4 and 8. Its header names the table row. The final models are `copper-fno-4-step-labels-energy-fixed` (seed 0) and `zener-8-fno-4-step-labels-energy-fixed` with `--set seed=2`.
+One file for each training run of Tables 3, 4 and 7. Its header names the table row. The final models are `copper-fno-4-step-labels-energy-fixed` (seed 0) and `zener-8-fno-4-step-labels-energy-fixed` with `--set seed=2`.
 
 | files | what they train |
 |---|---|
-| `<material>-fno-4-step-labels-energy-fixed` | the final model (Table 8, rows 1, 4, 6 and 8: the choices) |
+| `<material>-fno-4-step-labels-energy-fixed` | the final model (Table 7, rows 1, 4, 6 and 8: the choices) |
 | `copper-fno-4-step-labels-energy-fixed-<setting>`: `peak1e-3`, `batch16`, `batch32`, `wd0.01`, `wd0.1`, `dropout0.1`, `final-weight0.5` | the final model with one setting changed (rows 6 and 8) |
 | `copper-fno-4-step-no-residual-labels-energy-fixed`, `copper-fno-4-step-residual-size-only-labels-energy-fixed` | the final model without the residual input (row 1) |
 | `copper-unet-4-step-labels-energy-fixed-matviz3d`, `copper-unet-4-step-labels-energy-fixed-matviz3d-start-states` | the U-Net-like network on the volumes of MatViz3D (row 4), and with the start states (row 7) |
@@ -114,7 +114,7 @@ Gradients are clipped at a global norm of 1.0. The 20 validation volumes are sco
 ## Start states
 
 `start_states: true` (labels-energy-fixed only) starts each volume of a batch, from step 1,001 on, from the uniform strain (probability 1/2), from the state of the network after 1 to 12 correction steps (1/4) or from the iterate of the FFT-based solver after 1 to 5 iterations (1/4)
-(Table 8, row 7). The correction steps and the loss are those of a run without start states, and no gradient flows into the start. The choices come from a generator of their own, so a run of a seed makes the same batches as the run without start states.
+(Table 7, row 7). The correction steps and the loss are those of a run without start states, and no gradient flows into the start. The choices come from a generator of their own, so a run of a seed makes the same batches as the run without start states.
 The solver iterates of the training volumes are read from `outputs/solver-states/<data set>/<material>`, which `solver_states` writes ([DATA.md](DATA.md)).
 
 ## Continue a run

@@ -1,4 +1,4 @@
-# Table 8, rows 2, 3 and 5: the choice, the U-Net-like network with four correction steps, ground truth and energy at a fixed weight, earlier Voronoi volumes.
+# Table 7, rows 2, 3 and 5: the choice, the U-Net-like network with four correction steps, ground truth and energy at a fixed weight, earlier Voronoi volumes.
 # lambda_f: the mean adaptive weight of the first 36,000 steps of copper-unet-4-step-labels-energy-adaptive (docs/TRAINING.md, "The fixed weight").
 architecture: unet-4-step
 loss: labels-energy-fixed

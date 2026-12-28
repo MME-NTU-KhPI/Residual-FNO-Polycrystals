@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper."
-title: "Residual-FNO-Polycrystals: an iterative neural network driven by the finite-element force residual for the stress-localization tensor of polycrystals"
+title: "Residual-FNO-Polycrystals: iterative neural operators driven by finite-element residuals for stress localization in anisotropic polycrystals"
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/MME-NTU-KhPI/Residual-FNO-Polycrystals"

@@ -1,4 +1,4 @@
-# Zener-8 counterpart of Table 8, row 3: ground truth only, U-Net-like network, earlier Voronoi volumes.
+# Zener-8 counterpart of Table 7, row 3: ground truth only, U-Net-like network, earlier Voronoi volumes.
 architecture: unet-4-step
 loss: labels-only
 data_set: voronoi

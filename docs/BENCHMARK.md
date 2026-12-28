@@ -1,6 +1,6 @@
 # Time measurement
 
-`tools/benchmark/timing.py` repeats Table 7 and Section 5.3 of the paper: the time per volume of the final copper model after K = 1, 2, 4 and 8 correction steps, and the time in which the
+`tools/benchmark/timing.py` repeats Table 6 and Section 5.3 of the paper: the time per volume of the final copper model after K = 1, 2, 4 and 8 correction steps, and the time in which the
 FFT-based solver reaches the same error, on one GPU.
 
     uv run timing --volumes data/matviz3d/copper --checkpoint checkpoints/copper-fno-4-step-labels-energy-fixed-s0.pt --out outputs/timing.json
@@ -17,7 +17,7 @@ FFT-based solver reaches the same error, on one GPU.
 One call takes all the volumes with their six load cases and returns the tensor A, and the time is given per volume. The model runs K = 1, 2, 4 and 8 steps, the solver 1 to 8 iterations,
 each with the TensorFloat-32 mode of the convolutions off and on (the matrix products stay in single precision). Two passes time every cell, the second in the reverse order, each by the median of 10 timed
 calls after 3 untimed calls, and the time of a cell is the mean of the two passes. A GPU is warmed up for 60 s before each pass. The tool also computes the pooled relative error of each route against the
-ground truth, takes for each K the fewest solver iterations with an error at or below that of the model, and prints the columns of Table 7 and the slopes of the times.
+ground truth, takes for each K the fewest solver iterations with an error at or below that of the model, and prints the columns of Table 6 and the slopes of the times.
 
 The run takes about 8 minutes on the GPU of the paper. The JSON file holds the times of both passes, the errors, the table, the slopes, the GPU, the versions of torch and CUDA, and the number of threads.
 
@@ -27,7 +27,7 @@ One NVIDIA RTX A5000 GPU (driver 595.91.07), torch 2.3.1+cu118, CUDA 11.8, Pytho
 
 ## What differs between machines
 
-| column of Table 7 | other machine |
+| column of Table 6 | other machine |
 |---|---|
 | error of the model and of the solver, iterations to reach the error | the same to the last digits of the table; the single-precision convolutions of another GPU or another cuDNN can change the last digit |
 | time per volume, ratio of model to solver | differs with the GPU, the driver and the clocks; run the tool alone on the GPU |

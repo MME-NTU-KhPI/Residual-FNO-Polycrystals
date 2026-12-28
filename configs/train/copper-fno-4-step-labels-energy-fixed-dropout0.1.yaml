@@ -1,4 +1,4 @@
-# Table 8, row 6: the final copper model with dropout 0.1.
+# Table 7, row 6: the final copper model with dropout 0.1.
 # lambda_f: the mean adaptive weight of copper-unet-4-step-labels-energy-adaptive-matviz3d (docs/TRAINING.md, "The fixed weight").
 architecture: fno-4-step
 loss: labels-energy-fixed

@@ -1,4 +1,4 @@
-# Table 8, row 3: the alternative with the adaptive weight, U-Net-like network, earlier Voronoi volumes.
+# Table 7, row 3: the alternative with the adaptive weight, U-Net-like network, earlier Voronoi volumes.
 # It also gives lambda_f of the earlier Voronoi volumes (docs/TRAINING.md, "The fixed weight").
 architecture: unet-4-step
 loss: labels-energy-adaptive

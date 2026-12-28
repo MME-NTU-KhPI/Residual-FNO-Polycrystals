@@ -1,4 +1,4 @@
-"""Time per volume of the final model and of the FFT-based solver on one device, and the error of both (Table 7 of the paper).
+"""Time per volume of the final model and of the FFT-based solver on one device, and the error of both (Table 6 of the paper).
 
     uv run timing --volumes data/matviz3d/copper --checkpoint checkpoints/copper-fno-4-step-labels-energy-fixed-s0.pt --out outputs/timing.json
 
@@ -123,7 +123,7 @@ def slope(xs, ys):
 
 
 def make_table(times, errors):
-    """The rows of Table 7 from the time per volume in seconds and the pooled error of each cell, both as {flags: {'model-K' or 'solver-k': value}}."""
+    """The rows of Table 6 from the time per volume in seconds and the pooled error of each cell, both as {flags: {'model-K' or 'solver-k': value}}."""
     def reaching(flags, K):
         solver = [errors[flags][f"solver-{k}"] for k in ITERATIONS]
         return first_reaching(errors[flags][f"model-{K}"], solver)

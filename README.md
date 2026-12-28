@@ -1,6 +1,6 @@
 # Residual-FNO-Polycrystals
 
-Code of the paper "An iterative neural network driven by the finite-element force residual for the stress-localization tensor of polycrystals" [citation, added at publication].
+Code of the paper "Iterative neural operators driven by finite-element residuals for stress localization in anisotropic polycrystals" [citation, added at publication].
 
 The network predicts the stress-localization tensor A(x) of a periodic 3D polycrystal from the elastic stiffness of every voxel. One Fourier neural operator with shared weights corrects the displacement field step by step.
 At every step it reads the stiffness, the current displacement and the force residual of the SOLID185 element of ANSYS in B-bar form, which is the negative gradient of the discrete potential energy. A fixed stress layer of the same
@@ -43,7 +43,7 @@ Pooled relative error of A after K correction steps on the final test set (40 vo
 | solver, n = 4 | 0.04112 | 0.5476 |
 | solver, n = 8 | 0.0001160 | 0.009995 |
 
-The code runs on a GPU or a CPU. The time per volume of the final copper model and of the solver (Table 7) is measured by [docs/BENCHMARK.md](docs/BENCHMARK.md), and the yield points (Table 9) by [docs/APPLICATION.md](docs/APPLICATION.md).
+The code runs on a GPU or a CPU. The time per volume of the final copper model and of the solver (Table 6) is measured by [docs/BENCHMARK.md](docs/BENCHMARK.md), and the yield points (Table 8) by [docs/APPLICATION.md](docs/APPLICATION.md).
 
 ## The model
 

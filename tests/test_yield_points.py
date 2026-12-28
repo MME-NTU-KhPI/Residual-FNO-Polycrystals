@@ -1,4 +1,4 @@
-"""The yield points of the application (Table 9): slip systems, a single crystal with a known Schmid factor, the scaling by the yield factor, the rows of the comparison and the tool end to end, on synthetic volumes."""
+"""The yield points of the application (Table 8): slip systems, a single crystal with a known Schmid factor, the scaling by the yield factor, the rows of the comparison and the tool end to end, on synthetic volumes."""
 import json
 import sys
 
@@ -207,7 +207,7 @@ def tiny(tmp_path_factory):
 
 def test_the_tool_writes_the_rows_and_the_arrays_and_names_the_missing_package(tiny, tmp_path, no_package, capsys):
     assert yp.main(["--volumes", str(tiny), "--predictions", str(tiny), "--first", "3", "--count", "3", "--out", str(tmp_path)]) == 0
-    doc = json.loads((tmp_path / "table_9.json").read_text())
+    doc = json.loads((tmp_path / "table_8.json").read_text())
     rows = doc["rows"]
     assert doc["density"] is None and doc["rule"] == "own" and rows["points"] == 360 and 0 < rows["pooled_error_percent"] < 1 and 0 < rows["p95_abs_d_percent"] < 1
     z = np.load(tmp_path / "yield_points.npz")
@@ -218,6 +218,6 @@ def test_the_tool_writes_the_rows_and_the_arrays_and_names_the_missing_package(t
 
 def test_the_pi_plane_directions_and_the_neighbor_rule_run_through_the_tool(tiny, tmp_path):
     assert yp.main(["--volumes", str(tiny), "--predictions", str(tiny), "--first", "3", "--count", "2", "--directions", "pi-plane", "--rule", "neighbors", "--out", str(tmp_path)]) == 0
-    doc = json.loads((tmp_path / "table_9.json").read_text())
+    doc = json.loads((tmp_path / "table_8.json").read_text())
     assert doc["directions"] == "pi-plane" and doc["rule"] == "neighbors" and doc["density"] is None
     assert np.allclose(np.load(tmp_path / "yield_points.npz")["directions"], yp.pi_plane_directions())

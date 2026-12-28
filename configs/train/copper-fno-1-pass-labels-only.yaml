@@ -1,4 +1,4 @@
-# Table 8, row 5: the one-pass Fourier neural operator, copper, earlier Voronoi volumes.
+# Table 7, row 5: the one-pass Fourier neural operator, copper, earlier Voronoi volumes.
 # Stop rule as in docs/TRAINING.md; the peak rate is 1e-3.
 architecture: fno-1-pass
 loss: labels-only

@@ -1,4 +1,4 @@
-# Table 8, row 3: the alternative with the ground truth only, U-Net-like network, earlier Voronoi volumes.
+# Table 7, row 3: the alternative with the ground truth only, U-Net-like network, earlier Voronoi volumes.
 architecture: unet-4-step
 loss: labels-only
 data_set: voronoi

@@ -1,4 +1,4 @@
-"""The solver states of the training volumes of a data set: the start states of the training (Table 8, row 7; `src/training/start_states.py`).
+"""The solver states of the training volumes of a data set: the start states of the training (Table 7, row 7; `src/training/start_states.py`).
 
     CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 uv run solver_states --data-set matviz3d --material copper [--out <folder>] [--procs 4]
 

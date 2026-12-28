@@ -1,4 +1,4 @@
-# Table 8, row 2: the alternative with eight correction steps, earlier Voronoi volumes.
+# Table 7, row 2: the alternative with eight correction steps, earlier Voronoi volumes.
 # lambda_f: the mean adaptive weight of copper-unet-4-step-labels-energy-adaptive (docs/TRAINING.md, "The fixed weight").
 architecture: unet-8-step
 loss: labels-energy-fixed
